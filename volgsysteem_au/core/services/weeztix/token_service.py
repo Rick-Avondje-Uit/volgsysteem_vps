@@ -180,7 +180,7 @@ class WeeztixTokenService:
         _, _, token_url = self._oauth_settings()
 
         try:
-            response = self.session.post(token_url, json=payload, headers={"Accept": "application/json"}, timeout=30)
+            response = self.session.post(token_url, json=payload, headers={"Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded"}, timeout=30)
 
         except requests.RequestException as exc:
             raise WeeztixConnectionError(connection_error) from exc
