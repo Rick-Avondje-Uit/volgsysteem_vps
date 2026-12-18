@@ -83,9 +83,7 @@ def weeztix_callback(request: HttpRequest) -> HttpResponse:
         )
         return redirect("core:ticket_list")
 
-    redirect_uri = request.build_absolute_uri(
-        reverse("core:weeztix_callback")
-    )
+    redirect_uri = settings.WEEZTIX_REDIRECT_URI
     token_service = WeeztixTokenService()
 
     try:
