@@ -54,7 +54,7 @@ class TicketExcelView(View):
 
         xlwriter = pd.ExcelWriter(excel_file, engine='openpyxl')
 
-        df.to_excel(xlwriter, 'Tickets', index=False)
+        df.to_excel(xlwriter, sheet_name='Tickets', index=False)
 
         xlwriter.close()
 
