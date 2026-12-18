@@ -12,7 +12,7 @@ from django.shortcuts import render
 class TicketExcelView(View):
     template_name = "core/ticket/download_tickets.html"
     def get(self, request, *args, **kwargs):
-        return render(request, self.template_name, {"form: TicketDownloadForm()"})
+        return render(request, self.template_name, {"form": TicketDownloadForm()})
     
     def post(self, request, **kwargs):
         form = TicketDownloadForm(request.POST)
