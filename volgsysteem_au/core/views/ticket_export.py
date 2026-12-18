@@ -12,7 +12,7 @@ from django.shortcuts import render
 class TicketExcelView(View):
     template_name = "core/ticket/download_tickets.html"
     def get(self, request, *args, **kwargs):
-        return render(request, self.template_name, {"form: TicketDownloadForm()"})
+        return render(request, self.template_name, {"form": TicketDownloadForm()})
     
     def post(self, request, **kwargs):
         form = TicketDownloadForm(request.POST)
@@ -54,7 +54,7 @@ class TicketExcelView(View):
 
         xlwriter = pd.ExcelWriter(excel_file, engine='openpyxl')
 
-        df.to_excel(xlwriter, 'tickets.xlsx', index=False)
+        df.to_excel(xlwriter, 'Tickets', index=False)
 
         xlwriter.close()
 
