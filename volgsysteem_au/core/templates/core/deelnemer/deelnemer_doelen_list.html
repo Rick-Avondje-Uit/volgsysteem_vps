@@ -10,12 +10,12 @@
     <h1>Doelen van {{ deelnemer.naam }}</h1>
     {% if doelen %}
         <section class="doelen" aria-label="Doelen van {{ deelnemer.naam }}">
-            {% for doel in doelen %}
+            {% for doel in doelen.all %}
                 <article class="doel">
                     <button type="button" class="clickable-hoofddoel" data-target-id="subdoelen-{{ doel.id }}" aria-controls="subdoelen-{{ doel.id }}" aria-expanded="false">{{ doel.tekst }}</button>
                     <div id="subdoelen-{{ doel.id }}" class="subdoelen" hidden>
                         {% if doel.subdoelen %}
-                            {% for subdoel in doel.subdoelen %}
+                            {% for subdoel in doel.subdoelen.all %}
                                 <section class="subdoel">
                                     {% if doel.type_doel == "methodiek" %}
                                         <button type="button" class="clickable-subdoel" data-target-id="rapportages-methodiek-{{ subdoel.id }}" aria-controls="rapportages-methodiek-{{ subdoel.id }}" aria-expanded="false">{{ subdoel.tekst }}</button>
